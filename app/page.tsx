@@ -24,7 +24,7 @@ export default function OneTinyTool() {
         <Card className="shadow-2xl">
           <CardHeader className="space-y-4">
             <CardTitle className="text-3xl text-center">
-              OneTinyTool
+              tinytools
             </CardTitle>
             <CardDescription className="text-center">
               A collection of useful web tools
