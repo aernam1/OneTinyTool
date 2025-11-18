@@ -7,6 +7,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 interface Visitor {
   id: string
   ip: string
+  city?: string
+  state?: string
   userAgent: string
   referer: string
   timestamp: any
@@ -59,6 +61,7 @@ export default function AdminPage() {
                   <thead>
                     <tr className="border-b">
                       <th className="text-left p-2">IP Address</th>
+                      <th className="text-left p-2">Location</th>
                       <th className="text-left p-2">Time</th>
                       <th className="text-left p-2">Path</th>
                       <th className="text-left p-2">Referer</th>
@@ -69,6 +72,11 @@ export default function AdminPage() {
                     {visitors.map((visitor) => (
                       <tr key={visitor.id} className="border-b">
                         <td className="p-2 font-mono">{visitor.ip}</td>
+                        <td className="p-2">
+                          {visitor.city && visitor.state 
+                            ? `${visitor.city}, ${visitor.state}`
+                            : visitor.city || visitor.state || 'Unknown'}
+                        </td>
                         <td className="p-2">{formatDate(visitor.timestamp)}</td>
                         <td className="p-2">{visitor.path}</td>
                         <td className="p-2 text-xs truncate max-w-xs">
